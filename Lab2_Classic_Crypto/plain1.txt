@@ -1,0 +1,17 @@
+Letters in cipher: 406
+Best key found at restart: 1
+Words recognised as English: 98.8%
+
+Cipher letter frequencies:
+i:11.3% d:8.9% c:8.1% p:7.9% a:7.6% f:7.4% r:5.7% e:5.4% k:4.7% g:4.7% n:3.9% q:3.7% v:3.2% u:3.2% t:2.7% o:2.7% x:2.5% w:2.0% m:1.7% h:1.5% l:0.7% j:0.2% s:0.2%
+
+Key (cipher -> plain), only letters present in the cipher:
+a->i c->t d->o e->h f->n g->d h->b i->e j->q k->r l->k m->g n->l o->m p->a q->c r->s s->v t->w u->f v->u w->y x->p
+
+Plaintext:
+in a particular and, in each case, different way, these four were indispensable to him-
+-yugo amaryl, because of his quick understanding of the principles of psychohistory and
+of his imaginative probings into new areas. it was comforting to know that if anything
+happened to seldon himself before the mathematics of the field could be completely worked out-
+-and how slowly it proceeded, and how mountainous the obstacles--there would at least remain one
+good mind that would continue the research

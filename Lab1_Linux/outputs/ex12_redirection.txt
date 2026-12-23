@@ -1,0 +1,2 @@
+(a) stdio >file1
+    file1=['OOO'] original stdout=[] original stderr=['EEE']

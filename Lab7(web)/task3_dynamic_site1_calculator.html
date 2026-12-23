@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Site 1 - Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    form { display: grid; gap: 10px; padding: 16px; border: 1px solid #ccc; border-radius: 8px; }
+    label { font-weight: 600; }
+    input, select, button { padding: 8px; font-size: 16px; }
+    .result { margin-top: 16px; padding: 12px; background: #f5f5f5; border-radius: 6px; min-height: 24px; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Simple Calculator (JS Form Handling)</h1>
+  <p>Enter two numbers and choose an operation. The result is handled by JavaScript (no backend).</p>
+
+  <form id="calcForm">
+    <div>
+      <label for="num1">Number 1</label>
+      <input id="num1" name="num1" type="number" step="any" required />
+    </div>
+    <div>
+      <label for="num2">Number 2</label>
+      <input id="num2" name="num2" type="number" step="any" required />
+    </div>
+    <div>
+      <label for="op">Operation</label>
+      <select id="op" name="op">
+        <option value="add">Add (+)</option>
+        <option value="sub">Subtract (-)</option>
+        <option value="mul">Multiply (*)</option>
+        <option value="div">Divide (/)</option>
+      </select>
+    </div>
+    <button type="submit">Calculate</button>
+    <button type="reset" id="resetBtn">Reset</button>
+  </form>
+
+  <div id="result" class="result">Result will appear here.</div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('calcForm');
+      const resultEl = document.getElementById('result');
+      const resetBtn = document.getElementById('resetBtn');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault(); // handle form with JS only
+
+        const a = parseFloat(document.getElementById('num1').value);
+        const b = parseFloat(document.getElementById('num2').value);
+        const op = document.getElementById('op').value;
+
+        if (Number.isNaN(a) || Number.isNaN(b)) {
+          resultEl.innerHTML = '<span class="error">Please enter valid numbers.</span>';
+          return;
+        }
+
+        let value;
+        let symbol;
+        switch (op) {
+          case 'add': value = a + b; symbol = '+'; break;
+          case 'sub': value = a - b; symbol = '-'; break;
+          case 'mul': value = a * b; symbol = '*'; break;
+          case 'div':
+            if (b === 0) {
+              resultEl.innerHTML = '<span class="error">Cannot divide by zero.</span>';
+              return;
+            }
+            value = a / b; symbol = '/'; break;
+          default:
+            resultEl.innerHTML = '<span class="error">Unknown operation.</span>';
+            return;
+        }
+
+        resultEl.textContent = `Result: ${a} ${symbol} ${b} = ${value}`;
+      });
+
+      resetBtn.addEventListener('click', function () {
+        resultEl.textContent = 'Result will appear here.';
+      });
+    })();
+  </script>
+</body>
+</html>

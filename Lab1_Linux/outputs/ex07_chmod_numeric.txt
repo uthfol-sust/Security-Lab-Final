@@ -1,0 +1,10 @@
+7-1
+  666 = rw-rw-rw-  (user/group/others)
+  770 = rwxrwx---  (user/group/others)
+  640 = rw-r-----  (user/group/others)
+  444 = r--r--r--  (user/group/others)
+7-2: -R (--recursive) changes a whole directory tree.
+7-3: x on a directory allows entering it (cd) and reaching the files inside it.
+
+7-4: trying each option on a test tree
+  chmod -R 660: dir=777 file=666

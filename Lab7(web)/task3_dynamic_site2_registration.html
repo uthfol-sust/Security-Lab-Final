@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Site 2 - Registration Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+    form { display: grid; gap: 10px; padding: 16px; border: 1px solid #ccc; border-radius: 8px; }
+    label { font-weight: 600; display:block; margin-bottom: 4px; }
+    input, select, button { padding: 8px; font-size: 16px; width: 100%; box-sizing: border-box; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .result { margin-top: 16px; padding: 12px; background: #f5f5f5; border-radius: 6px; }
+    .error { color: #b00020; }
+    .ok { color: #0a7a2f; font-weight: 600; }
+    ul { margin: 8px 0 0 20px; }
+  </style>
+</head>
+<body>
+  <h1>Registration Form (JS Validation + Handling)</h1>
+  <p>Enter details below. JavaScript validates and displays the submitted data.</p>
+
+  <form id="regForm" novalidate>
+    <div class="row">
+      <div>
+        <label for="name">Full Name</label>
+        <input id="name" name="name" type="text" placeholder="e.g. Alice Rahman" required />
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="e.g. alice@example.com" required />
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="age">Age</label>
+        <input id="age" name="age" type="number" min="1" max="120" required />
+      </div>
+      <div>
+        <label for="dept">Department</label>
+        <select id="dept" name="dept" required>
+          <option value="">Select...</option>
+          <option value="CSE">CSE</option>
+          <option value="EEE">EEE</option>
+          <option value="BBA">BBA</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required />
+    </div>
+    <div>
+      <label for="confirm">Confirm Password</label>
+      <input id="confirm" name="confirm" type="password" required />
+    </div>
+    <button type="submit">Register</button>
+  </form>
+
+  <div id="output" class="result">Submission result will appear here.</div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('regForm');
+      const output = document.getElementById('output');
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const age = parseInt(document.getElementById('age').value, 10);
+        const dept = document.getElementById('dept').value;
+        const password = document.getElementById('password').value;
+        const confirm = document.getElementById('confirm').value;
+
+        const errors = [];
+        if (name.length < 2) errors.push('Name must be at least 2 characters.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Enter a valid email address.');
+        if (!Number.isInteger(age) || age < 1 || age > 120) errors.push('Age must be between 1 and 120.');
+        if (!dept) errors.push('Please select a department.');
+        if (password.length < 6) errors.push('Password must be at least 6 characters.');
+        if (password !== confirm) errors.push('Passwords do not match.');
+
+        if (errors.length) {
+          output.innerHTML = '<div class="error"><strong>Validation failed:</strong><ul>' +
+            errors.map(function (err) { return '<li>' + esc(err) + '</li>'; }).join('') + '</ul></div>';
+          return;
+        }
+
+        output.innerHTML =
+          '<div class="ok">Registration successful (client-side demo).</div>' +
+          '<ul>' +
+            '<li><strong>Name:</strong> ' + esc(name) + '</li>' +
+            '<li><strong>Email:</strong> ' + esc(email) + '</li>' +
+            '<li><strong>Age:</strong> ' + esc(age) + '</li>' +
+            '<li><strong>Department:</strong> ' + esc(dept) + '</li>' +
+          '</ul>';
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

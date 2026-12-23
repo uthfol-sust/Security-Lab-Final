@@ -1,0 +1,9 @@
+17-1
+$ sed 's|/bin/tcsh|/bin/sh|g' passwd > passwd.new; cat passwd.new
+root:x:0:0::/root:/bin/sh
+ann:x:1000:1000::/home/ann:/bin/bash
+
+17-2  (the course files are not available, so sample files are used)
+$ paste -d: passwd shadow | awk -F: '{printf "%s %s\n", $1, $9}'
+awk: cmd. line:1: {printf "%s %s\n", , }
+awk: cmd. line:1:                    ^ syntax error

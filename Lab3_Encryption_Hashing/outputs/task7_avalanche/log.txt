@@ -1,0 +1,15 @@
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -md5 plain.txt
+MD5(plain.txt)= aac676e2914439a2c58a1054d8b6cfbd
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -md5 flipped.txt
+MD5(flipped.txt)= 7a4583936f415ff65b04b0a2465bf0e1
+MD5 H1: aac676e2914439a2c58a1054d8b6cfbd
+MD5 H2: 7a4583936f415ff65b04b0a2465bf0e1
+MD5: 58/128 matching bits (45.3%); 70 differing bits
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -sha256 plain.txt
+SHA2-256(plain.txt)= f484cd4e644c8ddfef0e458b3ceeceb0db1698c64481307f0eeb1a2a006265dc
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -sha256 flipped.txt
+SHA2-256(flipped.txt)= 58e3b1e89ddecb726e6ae204feb2eb96fce85ce392c335a4903b8e7e808c6337
+SHA256 H1: f484cd4e644c8ddfef0e458b3ceeceb0db1698c64481307f0eeb1a2a006265dc
+SHA256 H2: 58e3b1e89ddecb726e6ae204feb2eb96fce85ce392c335a4903b8e7e808c6337
+SHA256: 132/256 matching bits (51.6%); 124 differing bits
+H1 and H2 are not visibly similar; approximately half of the output bits are expected to match by chance, demonstrating the avalanche effect.

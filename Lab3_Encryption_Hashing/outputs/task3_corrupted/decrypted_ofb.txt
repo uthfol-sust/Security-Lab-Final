@@ -1,0 +1,5 @@
+Line 1: this is a test file fnr CSE-478 Lab 3.
+Line 2: AES and hash functions are demonstrated below.
+Line 3: Each program writes reproducible evidence to disk.
+Line 4: The fixed key and IV are for laboratory use only.
+Line 5: Never reuse static keys in a real application.

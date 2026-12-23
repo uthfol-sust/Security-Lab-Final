@@ -1,0 +1,13 @@
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -md5 plain.txt
+MD5(plain.txt)= aac676e2914439a2c58a1054d8b6cfbd
+MD5: aac676e2914439a2c58a1054d8b6cfbd (128 bits)
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -sha1 plain.txt
+SHA1(plain.txt)= 500f9a3640561dfb3c0b74e2c2e4142a634e723b
+SHA1: 500f9a3640561dfb3c0b74e2c2e4142a634e723b (160 bits)
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -sha256 plain.txt
+SHA2-256(plain.txt)= f484cd4e644c8ddfef0e458b3ceeceb0db1698c64481307f0eeb1a2a006265dc
+SHA256: f484cd4e644c8ddfef0e458b3ceeceb0db1698c64481307f0eeb1a2a006265dc (256 bits)
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -sha512 plain.txt
+SHA2-512(plain.txt)= 92dee71bea678a1561851fe9943194f9f58ceab8a951075ea6962d1693bb17efeb0f544d7c313f2cccfe101aa4fda2b2c471e629da7bd581ed88759818ac15b5
+SHA512: 92dee71bea678a1561851fe9943194f9f58ceab8a951075ea6962d1693bb17efeb0f544d7c313f2cccfe101aa4fda2b2c471e629da7bd581ed88759818ac15b5 (512 bits)
+Observation: a digest is deterministic and fixed-length. MD5 and SHA-1 are not collision-resistant for modern security use.

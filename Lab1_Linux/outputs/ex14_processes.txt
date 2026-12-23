@@ -1,0 +1,1 @@
+14-1  Ctrl+Z = SIGTSTP (suspend), fg = SIGCONT, Ctrl+C = SIGINT

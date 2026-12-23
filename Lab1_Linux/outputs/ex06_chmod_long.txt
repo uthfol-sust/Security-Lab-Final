@@ -1,0 +1,3 @@
+a) user rw, group r, others r
+$ touch f && chmod 000 f && chmod u=rw,g=r,o=r f && ls -l f
+-rwxrwxrwx 1 uthfol uthfol 0 Dec 23 01:07 f

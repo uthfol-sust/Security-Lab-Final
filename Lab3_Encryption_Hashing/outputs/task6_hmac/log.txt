@@ -1,0 +1,28 @@
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -md5 -hmac k plain.txt
+HMAC-MD5(plain.txt)= c877717e8bbe079e1082c655b2695d9e
+HMAC-MD5 key_length=1: c877717e8bbe079e1082c655b2695d9e
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -md5 -hmac abcdefg plain.txt
+HMAC-MD5(plain.txt)= 07ee5147e12d51acd9a6ae245168d45b
+HMAC-MD5 key_length=7: 07ee5147e12d51acd9a6ae245168d45b
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -md5 -hmac xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx plain.txt
+HMAC-MD5(plain.txt)= 3de64654070de678cf18295b2505ed17
+HMAC-MD5 key_length=100: 3de64654070de678cf18295b2505ed17
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -sha1 -hmac k plain.txt
+HMAC-SHA1(plain.txt)= c95ed689c0f6ad839b179185adf869a671897898
+HMAC-SHA1 key_length=1: c95ed689c0f6ad839b179185adf869a671897898
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -sha1 -hmac abcdefg plain.txt
+HMAC-SHA1(plain.txt)= 9206f954a0717c8fb4a8553d502205038300ae46
+HMAC-SHA1 key_length=7: 9206f954a0717c8fb4a8553d502205038300ae46
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -sha1 -hmac xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx plain.txt
+HMAC-SHA1(plain.txt)= 938e371ecb214773c363cb34bc4a2eb88e99f6b4
+HMAC-SHA1 key_length=100: 938e371ecb214773c363cb34bc4a2eb88e99f6b4
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -sha256 -hmac k plain.txt
+HMAC-SHA2-256(plain.txt)= 27b40123b60b56048d0fce6cea13aae30b932427d7dba2d2476acaecf6ec8766
+HMAC-SHA256 key_length=1: 27b40123b60b56048d0fce6cea13aae30b932427d7dba2d2476acaecf6ec8766
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -sha256 -hmac abcdefg plain.txt
+HMAC-SHA2-256(plain.txt)= c0721c482f139dbe6556554495e04644d83ad27280f3c019a3b6acd818c81b53
+HMAC-SHA256 key_length=7: c0721c482f139dbe6556554495e04644d83ad27280f3c019a3b6acd818c81b53
+$ D:\Anaconda\Library\bin\openssl.EXE dgst -sha256 -hmac xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx plain.txt
+HMAC-SHA2-256(plain.txt)= e293a0baf3e73dea4b3f84d59b744af69779582c19e5c959dbdf6337a59f3896
+HMAC-SHA256 key_length=100: e293a0baf3e73dea4b3f84d59b744af69779582c19e5c959dbdf6337a59f3896
+HMAC has no fixed-size key requirement. OpenSSL/Python agree for short, medium, and 100-byte keys. Keys longer than the hash block are hashed; short keys are padded. Use a high-entropy key of at least the digest size.

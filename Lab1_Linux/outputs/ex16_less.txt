@@ -1,0 +1,29 @@
+16-1  g   (or <) : beginning of file
+16-2  G   (or >) : end of file
+16-3  /option then Enter
+16-4  n   (N goes backwards)
+16-5  a) ForwardX11 defaults to 'no'
+      b) the server needs the xauth package installed
+
+Check on this machine:
+$ zcat /usr/share/doc/openssh-client/README.Debian.gz 2>/dev/null | grep -i -B2 -A3 -E 'forwardx11|xauth' || echo 'README.Debian.gz not found (install openssh-client)'
+--------------
+
+ssh's default for ForwardX11 has been changed to ``no'' because it has
+been pointed out that logging into remote systems administered by
+untrusted people is likely to open you up to X11 attacks, so you
+should have to actively decide that you trust the remote machine's
+--
+host settings.
+
+In order for X11 forwarding to work, you need to install xauth on the
+server. In Debian this is in the xbase-clients package.
+
+As of OpenSSH 3.1, the remote $DISPLAY uses localhost by default to reduce
+--
+sshd_config(8) if this is a problem.
+
+OpenSSH 3.8 invented ForwardX11Trusted, which when set to no causes the
+ssh client to create an untrusted X cookie so that attacks on the
+forwarded X11 connection can't become attacks on X clients on the remote
+machine. However, this has some problems in implementation - notably a

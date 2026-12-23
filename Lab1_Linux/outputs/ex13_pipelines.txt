@@ -1,0 +1,40 @@
+13-1 a) lists directory entries whose names contain 'doc', ignoring case
+$ touch Doc1 mydocs notes && ls | grep -i doc
+Doc1
+mydocs
+
+b) searches both stdout and stderr for 'fail'
+$ stdio(){ echo 'out fail'; echo 'err FAIL' >&2; }; stdio 2>&1 | grep -i fail
+out fail
+err FAIL
+
+c) searches only stderr; stdout is discarded
+$ stdio(){ echo 'out fail'; echo 'err FAIL' >&2; }; stdio 2>&1 >/dev/null | grep -i fail
+err FAIL
+
+13-2 a)
+$ ls -laR ~ > /tmp/HOMEFILES 2>/dev/null; wc -l /tmp/HOMEFILES
+77208 /tmp/HOMEFILES
+
+b) world-writable files, errors discarded (symlinks excluded by -type f)
+$ find / -path /proc -prune -o -type f -perm -o=w -print 2>/dev/null | head -20
+/home/uthfol/.cache/uv/.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/anyio/4.15.1-py3-none-any.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/xgboost/3.4.1-py3-none-manylinux_2_28_x86_64.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/websockets/17.1-a291c0ff217c2acd.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/websockets/17.2-a291c0ff217c2acd.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/dnspython/2.8.0-py3-none-any.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/annotated-doc/0.0.5-py3-none-any.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/nvidia-nccl-cu13/2.32.3-py3-none-manylinux_2_27_x86_64.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/pandas/3.0.6-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/threadpoolctl/3.7.0-py3-none-any.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/psycopg-binary/3.3.6-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/fastapi/0.142.2-py3-none-any.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/starlette/1.7.0-py3-none-any.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/scipy/1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/uvloop/0.23.0-16ed840a51de88b3.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/joblib/1.6.0-py3-none-any.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/typing-extensions/4.16.0-py3-none-any.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/pydantic/2.13.5-py3-none-any.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/narwhals/2.26.0-py3-none-any.lock
+/home/uthfol/.cache/uv/wheels-v6/pypi/ruff/0.16.10-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.lock

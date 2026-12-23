@@ -1,0 +1,10 @@
+$ bash 'C:\Users\HP\Downloads\CSE478_Labs\CSE478_Labs\Lab1_Linux\outputs\hello.sh'
+bash: C:\Users\HP\Downloads\CSE478_Labs\CSE478_Labs\Lab1_Linux\outputs\hello.sh: No such file or directory
+$ bash 'C:\Users\HP\Downloads\CSE478_Labs\CSE478_Labs\Lab1_Linux\outputs\welcome.sh'
+bash: C:\Users\HP\Downloads\CSE478_Labs\CSE478_Labs\Lab1_Linux\outputs\welcome.sh: No such file or directory
+$ bash 'C:\Users\HP\Downloads\CSE478_Labs\CSE478_Labs\Lab1_Linux\outputs\backup.sh' 'C:\Users\HP\Downloads\CSE478_Labs\CSE478_Labs\Lab1_Linux\outputs'
+bash: C:\Users\HP\Downloads\CSE478_Labs\CSE478_Labs\Lab1_Linux\outputs\backup.sh: No such file or directory
+$ bash 'C:\Users\HP\Downloads\CSE478_Labs\CSE478_Labs\Lab1_Linux\outputs\compare.sh'
+bash: C:\Users\HP\Downloads\CSE478_Labs\CSE478_Labs\Lab1_Linux\outputs\compare.sh: No such file or directory
+$ bash 'C:\Users\HP\Downloads\CSE478_Labs\CSE478_Labs\Lab1_Linux\outputs\ifelse.sh'
+bash: C:\Users\HP\Downloads\CSE478_Labs\CSE478_Labs\Lab1_Linux\outputs\ifelse.sh: No such file or directory
